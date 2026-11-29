@@ -18,11 +18,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(WEBSITE_URL),
   title: {
-    default: 'Плай Піч — арт-центр',
-    template: '%s — Плай Піч',
+    default: 'Простір Піч — культурний простір і крамничка',
+    template: '%s — Простір Піч',
   },
   description:
-    'Плай Піч — арт-центр і крамничка сучасного українського мистецтва. Купуйте роботи митців, відвідуйте події.',
+    'Простір Піч — культурний простір і крамничка сучасного українського мистецтва. Купуйте роботи митців, відвідуйте події.',
   // No `images` here — app/opengraph-image.tsx supplies the branded card.
   openGraph: {
     siteName: BRAND.name,

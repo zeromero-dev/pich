@@ -12,8 +12,8 @@ if (process.env.NODE_ENV === 'production' && !configured) {
 export const WEBSITE_URL = configured ?? 'http://localhost:3000'
 
 export const BRAND = {
-  name: 'Плай Піч',
-  tagline: 'Арт-центр і крамничка сучасного українського мистецтва',
+  name: 'Простір Піч',
+  tagline: 'Культурний простір Піч і крамничка сучасного українського мистецтва',
   /** Google wants the Organization logo as a raster on a light ground, min 112px. */
   logo: `${WEBSITE_URL}/icon-512.png`,
 } as const

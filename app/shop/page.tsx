@@ -5,7 +5,7 @@ import { ShopView } from '@/components/shop/shop-view'
 
 export const metadata: Metadata = {
   title: 'Крамничка',
-  description: 'Оригінальні роботи сучасних українських митців у крамничці Плай Піч.',
+  description: 'Оригінальні роботи сучасних українських митців у крамничці Піч.',
 }
 
 export default async function ShopPage() {

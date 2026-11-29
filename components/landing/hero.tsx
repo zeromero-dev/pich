@@ -44,7 +44,7 @@ export function Hero() {
           >
             <img
               src="/images/template.jpg"
-              alt="Інтерʼєр арт-центру Плай Піч: стіна, завішана картинами"
+              alt="Інтерʼєр культурного простору Піч: стіна, завішана картинами"
               fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover"
             />

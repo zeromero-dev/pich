@@ -47,7 +47,7 @@ export function Logo({
     <Link
       href="/"
       onClick={onClick}
-      aria-label="Плай Піч — на головну"
+      aria-label="Простір Піч — на головну"
       className={cn(
         'inline-flex items-center gap-2.5 text-ink transition-opacity hover:opacity-80',
         className,
@@ -55,7 +55,7 @@ export function Logo({
     >
       <LogoMark className="h-10 w-auto" />
       {showWordmark && (
-        <span className="text-lg font-semibold tracking-[-0.02em]">Плай&nbsp;Піч</span>
+        <span className="text-lg font-semibold tracking-[-0.02em]">Простір&nbsp;Піч</span>
       )}
     </Link>
   )

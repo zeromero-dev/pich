@@ -5,7 +5,7 @@ import { ArtistsView } from '@/components/artists/artists-view'
 
 export const metadata: Metadata = {
   title: 'Митці',
-  description: 'Митці, чиї роботи представлені в арт-центрі Плай Піч.',
+  description: 'Митці, чиї роботи представлені у культурному просторі Піч.',
 }
 
 export default async function ArtistsPage() {

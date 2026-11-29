@@ -30,7 +30,7 @@ export default function GlobalError({
             'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
         }}
       >
-        <title>Щось пішло не так — Плай Піч</title>
+        <title>Щось пішло не так — Простір Піч</title>
         <LogoMark style={{ height: 64, width: 'auto', color: '#111111' }} />
         <h1
           style={{

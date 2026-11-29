@@ -39,7 +39,7 @@ export async function generateMetadata({
   const image = portrait ?? cover
   return {
     title: name,
-    description: bio ? snippet(bio) : `Роботи ${name} у крамничці Плай Піч.`,
+    description: bio ? snippet(bio) : `Роботи ${name} у крамничці Піч.`,
     openGraph: { title: name, images: image ? [image] : undefined },
   }
 }

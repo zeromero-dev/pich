@@ -156,7 +156,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-2 text-xs text-ink-faint sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Плай Піч. {t.footer.rights}</p>
+          <p>© {year} Простір Піч. {t.footer.rights}</p>
           <p>Made in Ukraine</p>
         </div>
       </div>

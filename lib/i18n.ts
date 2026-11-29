@@ -216,7 +216,7 @@ export const dictionaries = {
       decline: 'Відхилити',
     },
     footer: {
-      tagline: 'Арт-центр і крамничка сучасного українського мистецтва.',
+      tagline: 'Культурний простір Піч і крамничка сучасного українського мистецтва.',
       customers: 'Покупцям',
       delivery: 'Доставка та оплата',
       returns: 'Обмін та повернення',
@@ -444,7 +444,7 @@ export const dictionaries = {
       decline: 'Decline',
     },
     footer: {
-      tagline: 'An art center and shop for contemporary Ukrainian art.',
+      tagline: 'A cultural space and shop for contemporary Ukrainian art.',
       customers: 'Customers',
       delivery: 'Delivery & payment',
       returns: 'Exchanges & returns',
