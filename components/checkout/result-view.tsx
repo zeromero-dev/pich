@@ -6,6 +6,7 @@ import { m } from 'motion/react'
 import { spring } from '@/lib/motion'
 import { useCart, useLocale, type CartItem } from '@/components/providers'
 import { PillLink } from '@/components/pill-button'
+import { trackPurchase } from '@/lib/meta/pixel'
 import {
   ATTEMPT_KEY,
   CART_KEY,
@@ -17,9 +18,9 @@ import {
 } from '@/lib/checkout/attempt'
 
 /* Reads the saved cart itself: this effect runs before the cart provider has loaded it. */
-function savedFingerprint(): string {
+function savedLines() {
   const items = JSON.parse(localStorage.getItem(CART_KEY) ?? '[]') as CartItem[]
-  return cartFingerprint(items.map(({ product, qty }) => ({ productId: product.id, qty, unitPriceKop: lineUnitKop(product) })))
+  return items.map(({ product, qty }) => ({ productId: product.id, qty, unitPriceKop: lineUnitKop(product) }))
 }
 
 type Action = { href: string; label: string }
@@ -35,8 +36,13 @@ export function ResultView({ status, reference, token }: { status: ResultStatus;
     handled.current = status
     try {
       const attempt = JSON.parse(sessionStorage.getItem(ATTEMPT_KEY) ?? 'null') as Attempt | null
-      const decision = cartClearDecision(status, reference, attempt, savedFingerprint())
-      if (decision.clear) clear()
+      const lines = savedLines()
+      const decision = cartClearDecision(status, reference, attempt, cartFingerprint(lines))
+      // The paid cart is still intact only here; the attempt is dropped too, so a reload never re-fires.
+      if (decision.clear) {
+        trackPurchase(reference, lines)
+        clear()
+      }
       if (decision.dropAttempt) sessionStorage.removeItem(ATTEMPT_KEY)
     } catch {
       /* storage blocked: nothing to clear */

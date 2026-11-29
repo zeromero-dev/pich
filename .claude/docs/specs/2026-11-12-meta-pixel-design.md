@@ -83,7 +83,10 @@ visitors, and dynamic product ads built from the catalog. Only shop sales matter
 | `InitiateCheckout` | `/checkout` opens with a non-empty cart | all ids, `contents`, `num_items`, `value: subtotal` |
 
 - Do not fire inside a React state updater (`add()` uses one) — fire from the caller or an effect.
-- No browser `Purchase` — the server sends it.
+- No browser `Purchase` — the server sends it. **Superseded 2026-11-29:** Ірина could not see purchases in
+  «Тестування подій» (live CAPI events carry no test code), so `/checkout/result` now also fires a browser
+  `Purchase` with `eventID` = the reference; Meta dedups it with the server event. The server stays the source
+  of truth: buyers who never return from mono are counted by CAPI alone.
 
 ### 3. `Purchase` via Conversions API
 
