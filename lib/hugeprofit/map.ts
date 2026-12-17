@@ -44,6 +44,21 @@ export function isShownOnSite(af: CrmProduct['af']): boolean {
   return false
 }
 
+/**
+ * The CRM editor saves HTML (only <p> and <br> seen, 2026-12-17). Rendered as
+ * text, so a missed tag shows as junk, never runs. Entities aren't decoded.
+ */
+export function toPlainText(html: string | null | undefined): string | null {
+  if (!html) return null
+  const text = html
+    .replace(/<br\s*\/?>|<\/p>/gi, '\n')
+    .replace(/<[^>]*>/g, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+  return text || null
+}
+
 /** The one stock row that matters. Every product in this account has exactly one. */
 function stockFor(product: CrmProduct, warehouseId: number): CrmStock | undefined {
   return product.stock.find((s) => s.mid === warehouseId) ?? product.stock[0]
@@ -89,7 +104,7 @@ export function toProduct(crm: CrmProduct, warehouseId: number): Product | null 
     available: Math.max(0, stock.instock),
     isLast: stock.instock === 1,
     images: crm.images,
-    description: crm.description?.trim() || null,
+    description: toPlainText(crm.description),
     size: toSize(crm.size),
     sku: crm.sku || null,
   }
